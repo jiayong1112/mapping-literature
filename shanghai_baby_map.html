@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shanghai Baby Literary Map</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        .header {
+            background: linear-gradient(135deg, #1f4e79, #2d6da3);
+            color: white;
+            padding: 20px;
+            text-align: center;
+        }
+        .header h1 {
+            margin: 0;
+            font-size: 2.5em;
+        }
+        .header p {
+            margin: 5px 0 0 0;
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        #map {
+            height: 70vh;
+            width: 100%;
+        }
+        .info-panel {
+            background: #f8f9fa;
+            padding: 20px;
+            border-top: 3px solid #2d6da3;
+        }
+        .legend {
+            background: white;
+            padding: 15px;
+            margin: 10px 0;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .legend h3 {
+            margin-top: 0;
+            color: #1f4e79;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+        }
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            margin-right: 10px;
+            border: 2px solid #333;
+        }
+        .stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin: 20px 0;
+        }
+        .stat-card {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .stat-number {
+            font-size: 2em;
+            font-weight: bold;
+            color: #2d6da3;
+        }
+        .popup-content {
+            max-width: 300px;
+        }
+        .popup-quote {
+            font-style: italic;
+            color: #666;
+            margin-top: 8px;
+            border-left: 3px solid #2d6da3;
+            padding-left: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Shanghai Baby</h1>
+        <p>Literary Map of Wei Hui's Novel</p>
+    </div>
+
+    <div id="map"></div>
+
+    <div class="info-panel">
+        <div class="stats">
+            <div class="stat-card">
+                <div class="stat-number">85</div>
+                <div>Total Location References</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">43</div>
+                <div>Unique Places Mapped</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">11</div>
+                <div>Most Mentioned: Fudan University</div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-number">1999</div>
+                <div>Novel Publication Year</div>
+            </div>
+        </div>
+
+        <div class="legend">
+            <h3>Location Types</h3>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #e74c3c;"></div>
+                <span><strong>Landmarks</strong> - Major iconic buildings and towers</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #3498db;"></div>
+                <span><strong>Streets</strong> - Major roads and commercial districts</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #f39c12;"></div>
+                <span><strong>Restaurants & Cafés</strong> - Dining and social venues</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #9b59b6;"></div>
+                <span><strong>Universities</strong> - Educational institutions</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #27ae60;"></div>
+                <span><strong>Parks</strong> - Green spaces and gardens</span>
+            </div>
+            <div class="legend-item">
+                <div class="legend-color" style="background-color: #8b4513;"></div>
+                <span><strong>Historic Districts</strong> - Colonial and historic areas</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Initialize map centered on Shanghai
+        const map = L.map('map').setView([31.230, 121.473], 12);
+
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Define colors for different location types
+        const typeColors = {
+            'major_street': '#3498db',
+            'historic_district': '#8b4513',
+            'historic_building': '#8b4513',
+            'landmark': '#e74c3c',
+            'district': '#2c3e50',
+            'university': '#9b59b6',
+            'restaurant_bar': '#f39c12',
+            'restaurant': '#f39c12',
+            'street': '#3498db',
+            'bridge': '#34495e',
+            'river': '#1abc9c',
+            'business_district': '#2c3e50',
+            'cafe': '#f39c12',
+            'exhibition_center': '#e67e22',
+            'shopping': '#ff6b6b',
+            'park': '#27ae60',
+            'hotel': '#ff9ff3',
+            'museum': '#d63031',
+            'bookstore': '#6c5ce7',
+            'art_gallery': '#a29bfe',
+            'photography': '#fd79a8',
+            'hospital': '#00b894',
+            'school': '#9b59b6',
+            'train_station': '#636e72',
+            'subway_station': '#636e72'
+        };
+
+        // Location data
+        const locations = [
+            {name: "Huaihai Road", type: "major_street", lat: 31.210166, lng: 121.442849, mentions: 6, significance: "Major commercial street, equivalent to Fifth Avenue or Champs Elysées", quote: "Avenue Joffre in the 1930s, Huaihai Road today, has long symbolised Shanghai's old dreams"},
+            {name: "The Bund", type: "historic_district", lat: 31.2317, lng: 121.4797, mentions: 6, significance: "Historic waterfront area with imposing colonial buildings", quote: "the imposing, swaggering structures on the Bund"},
+            {name: "Peace Hotel", type: "historic_building", lat: 31.2355, lng: 121.4861, mentions: 4, significance: "Historic hotel on the Bund with top floor views", quote: "We went up to the top floor of the Peace Hotel"},
+            {name: "Oriental Pearl TV Tower", type: "landmark", lat: 31.239752, lng: 121.499588, mentions: 1, significance: "Asia's tallest tower (at time of novel), iconic Pudong landmark", quote: "the Oriental Pearl TV Tower, Asia's tallest"},
+            {name: "Pudong District", type: "district", lat: 31.221518, lng: 121.544380, mentions: 6, significance: "Newly developed district to the east with modern buildings", quote: "laowai, who work in the newly developed Pudong district to the east"},
+            {name: "Fudan University", type: "university", lat: 31.2927, lng: 121.4928, mentions: 11, significance: "Prestigious university where protagonist studied Chinese literature", quote: "When I was studying Chinese at Fudan University in Shanghai"},
+            {name: "Cotton Club", type: "restaurant_bar", lat: 31.212, lng: 121.445, mentions: 2, significance: "Meeting place at corner of Huaihai and Fuxing Roads", quote: "The Cotton Club is at the corner of Huaihai and Fuxing Roads"},
+            {name: "Green Stalk Café", type: "cafe", lat: 31.220, lng: 121.470, mentions: 9, significance: "Central meeting place where protagonist works as waitress", quote: "a barelegged, mini-skirted waitress at a joint called the Green Stalk Café"},
+            {name: "Hengshan Road", type: "street", lat: 31.203, lng: 121.440, mentions: 4, significance: "Restaurant district with parasol trees", quote: "the parasol trees on Hengshan Road"},
+            {name: "Nanjing Road", type: "major_street", lat: 31.235, lng: 121.475, mentions: 2, significance: "Famous shopping street", quote: "Shanghai Photo Studio on Nanjing Road"},
+            {name: "Huangpu River", type: "river", lat: 31.235, lng: 121.490, mentions: 3, significance: "Main river running through Shanghai", quote: "both sides of the Huangpu River"},
+            {name: "Paris Printemps Department Store", type: "shopping", lat: 31.213, lng: 121.450, mentions: 2, significance: "Gothic roof upscale shopping on Huaihai Road", quote: "the gothic roof of the Paris Printemps department store"},
+            {name: "Fuxing Park", type: "park", lat: 31.206, lng: 121.446, mentions: 1, significance: "Park with Lawrence Art Gallery", quote: "The ceremony was at the Lawrence Art Gallery in Fuxing Park"},
+            {name: "Shanghai Exhibition Centre", type: "exhibition_center", lat: 31.225, lng: 121.445, mentions: 2, significance: "Venue for art exhibitions and commodity fairs", quote: "avant-garde German art at the Shanghai Exhibition Centre"},
+            {name: "Lujiazui Financial District", type: "business_district", lat: 31.235, lng: 121.508, mentions: 1, significance: "Financial district with high-rises in Pudong", quote: "the high-rises of the Lujiazui financial district"}
+        ];
+
+        // Add markers to map
+        locations.forEach(location => {
+            const color = typeColors[location.type] || '#666666';
+
+            // Create marker with custom styling based on mention frequency
+            const markerSize = Math.max(8, Math.min(20, location.mentions * 2));
+
+            const marker = L.circleMarker([location.lat, location.lng], {
+                radius: markerSize,
+                fillColor: color,
+                color: '#ffffff',
+                weight: 2,
+                opacity: 1,
+                fillOpacity: 0.8
+            }).addTo(map);
+
+            // Create popup content
+            const popupContent = `
+                <div class="popup-content">
+                    <h3>${location.name}</h3>
+                    <p><strong>Type:</strong> ${location.type.replace('_', ' ')}</p>
+                    <p><strong>Mentions:</strong> ${location.mentions}</p>
+                    <p><strong>Significance:</strong> ${location.significance}</p>
+                    <div class="popup-quote">"${location.quote}"</div>
+                </div>
+            `;
+
+            marker.bindPopup(popupContent);
+        });
+
+        // Add scale control
+        L.control.scale().addTo(map);
+
+        // Add a custom control for book information
+        const bookInfo = L.control({position: 'topleft'});
+        bookInfo.onAdd = function(map) {
+            const div = L.DomUtil.create('div', 'book-info');
+            div.style.backgroundColor = 'white';
+            div.style.padding = '10px';
+            div.style.borderRadius = '5px';
+            div.style.boxShadow = '0 2px 4px rgba(0,0,0,0.2)';
+            div.innerHTML = '<h4 style="margin: 0 0 5px 0;">Shanghai Baby</h4><p style="margin: 0; font-size: 0.9em;">by Wei Hui (1999)</p>';
+            return div;
+        };
+        bookInfo.addTo(map);
+    </script>
+</body>
+</html>

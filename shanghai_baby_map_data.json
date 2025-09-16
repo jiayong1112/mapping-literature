@@ -1,0 +1,252 @@
+{
+  "title": "Shanghai Baby Literary Map Data",
+  "author": "Wei Hui",
+  "created_date": "2025-09-16",
+  "description": "Geographic coordinates and details for all locations mentioned in the novel 'Shanghai Baby' by Wei Hui",
+  "coordinate_system": "WGS84 (GPS)",
+  "map_locations": [
+    {
+      "name": "Huaihai Road",
+      "type": "major_street",
+      "latitude": 31.210166,
+      "longitude": 121.442849,
+      "significance": "Major commercial street, equivalent to Fifth Avenue or Champs Elysées",
+      "novel_mentions": 6,
+      "key_quote": "Avenue Joffre in the 1930s, Huaihai Road today, has long symbolised Shanghai's old dreams"
+    },
+    {
+      "name": "The Bund",
+      "type": "historic_district",
+      "latitude": 31.2317,
+      "longitude": 121.4797,
+      "significance": "Historic waterfront area with imposing colonial buildings",
+      "novel_mentions": 6,
+      "key_quote": "the imposing, swaggering structures on the Bund"
+    },
+    {
+      "name": "Peace Hotel",
+      "type": "historic_building",
+      "latitude": 31.2355,
+      "longitude": 121.4861,
+      "significance": "Historic hotel on the Bund with top floor views",
+      "novel_mentions": 4,
+      "key_quote": "We went up to the top floor of the Peace Hotel"
+    },
+    {
+      "name": "Oriental Pearl TV Tower",
+      "type": "landmark",
+      "latitude": 31.239752,
+      "longitude": 121.499588,
+      "significance": "Asia's tallest tower (at time of novel), iconic Pudong landmark",
+      "novel_mentions": 1,
+      "key_quote": "the Oriental Pearl TV Tower, Asia's tallest"
+    },
+    {
+      "name": "Pudong District",
+      "type": "district",
+      "latitude": 31.221518,
+      "longitude": 121.544380,
+      "significance": "Newly developed district to the east with modern buildings",
+      "novel_mentions": 6,
+      "key_quote": "laowai, who work in the newly developed Pudong district to the east"
+    },
+    {
+      "name": "Fudan University",
+      "type": "university",
+      "latitude": 31.2927,
+      "longitude": 121.4928,
+      "significance": "Prestigious university where protagonist studied Chinese literature",
+      "novel_mentions": 11,
+      "key_quote": "When I was studying Chinese at Fudan University in Shanghai"
+    },
+    {
+      "name": "Cotton Club",
+      "type": "restaurant_bar",
+      "latitude": 31.212,
+      "longitude": 121.445,
+      "significance": "Meeting place at corner of Huaihai and Fuxing Roads",
+      "novel_mentions": 2,
+      "key_quote": "The Cotton Club is at the corner of Huaihai and Fuxing Roads"
+    },
+    {
+      "name": "Fuxing Road",
+      "type": "street",
+      "latitude": 31.211,
+      "longitude": 121.446,
+      "significance": "Street intersection with Huaihai Road",
+      "novel_mentions": 3,
+      "key_quote": "At the corner of Yongfu and Fuxing Roads I saw my long-limbed Mark"
+    },
+    {
+      "name": "Hengshan Road",
+      "type": "street",
+      "latitude": 31.203,
+      "longitude": 121.440,
+      "significance": "Restaurant district with parasol trees",
+      "novel_mentions": 4,
+      "key_quote": "the parasol trees on Hengshan Road"
+    },
+    {
+      "name": "Nanjing Road",
+      "type": "major_street",
+      "latitude": 31.235,
+      "longitude": 121.475,
+      "significance": "Famous shopping street",
+      "novel_mentions": 2,
+      "key_quote": "Shanghai Photo Studio on Nanjing Road"
+    },
+    {
+      "name": "Yangpu Bridge",
+      "type": "bridge",
+      "latitude": 31.250,
+      "longitude": 121.534,
+      "significance": "Bridge across Huangpu River",
+      "novel_mentions": 1,
+      "key_quote": "make love to me in the car when we got to Yangpu Bridge"
+    },
+    {
+      "name": "Huangpu River",
+      "type": "river",
+      "latitude": 31.235,
+      "longitude": 121.490,
+      "significance": "Main river running through Shanghai",
+      "novel_mentions": 3,
+      "key_quote": "both sides of the Huangpu River"
+    },
+    {
+      "name": "Lujiazui Financial District",
+      "type": "business_district",
+      "latitude": 31.235,
+      "longitude": 121.508,
+      "significance": "Financial district with high-rises in Pudong",
+      "novel_mentions": 1,
+      "key_quote": "the high-rises of the Lujiazui financial district"
+    },
+    {
+      "name": "Green Stalk Café",
+      "type": "cafe",
+      "latitude": 31.220,
+      "longitude": 121.470,
+      "significance": "Central meeting place where protagonist works as waitress",
+      "novel_mentions": 9,
+      "key_quote": "a barelegged, mini-skirted waitress at a joint called the Green Stalk Café"
+    },
+    {
+      "name": "Shanghai Exhibition Centre",
+      "type": "exhibition_center",
+      "latitude": 31.225,
+      "longitude": 121.445,
+      "significance": "Venue for art exhibitions and commodity fairs",
+      "novel_mentions": 2,
+      "key_quote": "avant-garde German art at the Shanghai Exhibition Centre"
+    },
+    {
+      "name": "Paris Printemps Department Store",
+      "type": "shopping",
+      "latitude": 31.213,
+      "longitude": 121.450,
+      "significance": "Gothic roof, upscale shopping on Huaihai Road",
+      "novel_mentions": 2,
+      "key_quote": "the gothic roof of the Paris Printemps department store"
+    },
+    {
+      "name": "Fuxing Park",
+      "type": "park",
+      "latitude": 31.206,
+      "longitude": 121.446,
+      "significance": "Park with Lawrence Art Gallery",
+      "novel_mentions": 1,
+      "key_quote": "The ceremony was at the Lawrence Art Gallery in Fuxing Park"
+    },
+    {
+      "name": "Xinle Road",
+      "type": "street",
+      "latitude": 31.205,
+      "longitude": 121.450,
+      "significance": "Restaurant location",
+      "novel_mentions": 2,
+      "key_quote": "while I was having dinner with my magazine colleagues on Xinle Road"
+    },
+    {
+      "name": "Shaoxing Road",
+      "type": "street",
+      "latitude": 31.206,
+      "longitude": 121.470,
+      "significance": "Small street with strong literary ambience",
+      "novel_mentions": 2,
+      "key_quote": "Shaoxing Road is a small street with a strong literary ambience"
+    },
+    {
+      "name": "Huashan Road",
+      "type": "street",
+      "latitude": 31.218,
+      "longitude": 121.445,
+      "significance": "Business district street",
+      "novel_mentions": 2,
+      "key_quote": "a German-owned multinational investment consultancy on Huashan Road"
+    }
+  ],
+  "geographic_clusters": [
+    {
+      "cluster_name": "Huaihai Road Commercial Corridor",
+      "center_lat": 31.211,
+      "center_lng": 121.446,
+      "locations": ["Huaihai Road", "Cotton Club", "Paris Printemps", "Fuxing Road"],
+      "significance": "Main commercial and social hub in the novel"
+    },
+    {
+      "cluster_name": "The Bund Historic Waterfront",
+      "center_lat": 31.235,
+      "center_lng": 121.485,
+      "locations": ["The Bund", "Peace Hotel", "Huangpu River"],
+      "significance": "Historic colonial district with river views"
+    },
+    {
+      "cluster_name": "Pudong Modern District",
+      "center_lat": 31.240,
+      "center_lng": 121.520,
+      "locations": ["Pudong", "Oriental Pearl TV Tower", "Lujiazui"],
+      "significance": "Modern development representing new Shanghai"
+    },
+    {
+      "cluster_name": "Academic Quarter",
+      "center_lat": 31.293,
+      "center_lng": 121.493,
+      "locations": ["Fudan University"],
+      "significance": "Educational and intellectual center"
+    }
+  ],
+  "map_metadata": {
+    "center_coordinate": {
+      "latitude": 31.230,
+      "longitude": 121.473
+    },
+    "suggested_zoom_level": 12,
+    "bounding_box": {
+      "north": 31.300,
+      "south": 31.180,
+      "east": 121.560,
+      "west": 121.400
+    },
+    "total_unique_locations": 20,
+    "time_period": "Late 1990s - Early 2000s"
+  },
+  "mapping_instructions": {
+    "recommended_tools": ["Leaflet", "Google Maps API", "ArcGIS"],
+    "marker_categories": {
+      "major_streets": {"color": "blue", "icon": "road"},
+      "landmarks": {"color": "red", "icon": "star"},
+      "restaurants_cafes": {"color": "orange", "icon": "cutlery"},
+      "universities": {"color": "purple", "icon": "graduation-cap"},
+      "parks": {"color": "green", "icon": "tree"},
+      "historic_districts": {"color": "brown", "icon": "landmark"}
+    },
+    "suggested_basemap": "OpenStreetMap or Google Satellite",
+    "additional_features": [
+      "Popup windows with novel quotes",
+      "Different marker sizes based on mention frequency",
+      "Walking tour route connecting locations",
+      "Timeline slider for character movements"
+    ]
+  }
+}

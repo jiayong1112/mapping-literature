@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shanghai Baby Literary Map - Interactive</title>
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1f4e79, #2d6da3);
+            color: white;
+            padding: 15px 20px;
+            text-align: center;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .header h1 {
+            margin: 0;
+            font-size: 2.2em;
+            font-weight: 300;
+        }
+
+        .header p {
+            margin: 5px 0 0 0;
+            font-size: 1.1em;
+            opacity: 0.9;
+        }
+
+        .main-container {
+            display: flex;
+            height: calc(100vh - 100px);
+        }
+
+        #map {
+            flex: 1;
+            height: 100%;
+        }
+
+        .side-panel {
+            width: 400px;
+            background: white;
+            border-left: 1px solid #ddd;
+            display: flex;
+            flex-direction: column;
+            box-shadow: -2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .panel-header {
+            background: #2d6da3;
+            color: white;
+            padding: 15px;
+            font-size: 1.1em;
+            font-weight: 500;
+        }
+
+        .panel-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 20px;
+        }
+
+        .welcome-message {
+            text-align: center;
+            color: #666;
+            font-style: italic;
+            margin-top: 50px;
+        }
+
+        .location-details {
+            display: none;
+        }
+
+        .location-title {
+            font-size: 1.4em;
+            font-weight: bold;
+            color: #1f4e79;
+            margin-bottom: 15px;
+            border-bottom: 2px solid #2d6da3;
+            padding-bottom: 8px;
+        }
+
+        .detail-section {
+            margin-bottom: 20px;
+        }
+
+        .detail-label {
+            font-weight: bold;
+            color: #2d6da3;
+            margin-bottom: 8px;
+            font-size: 0.9em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .detail-content {
+            line-height: 1.6;
+            margin-bottom: 15px;
+        }
+
+        .quote-content {
+            background: #f8f9fa;
+            padding: 15px;
+            border-left: 4px solid #2d6da3;
+            font-style: italic;
+            border-radius: 0 4px 4px 0;
+        }
+
+        .characters-list {
+            background: #e3f2fd;
+            padding: 10px 15px;
+            border-radius: 4px;
+            font-size: 0.95em;
+        }
+
+        .story-context {
+            background: #fff3e0;
+            padding: 12px 15px;
+            border-radius: 4px;
+            border: 1px solid #ffcc02;
+        }
+
+        .emotional-significance {
+            background: #f3e5f5;
+            padding: 12px 15px;
+            border-radius: 4px;
+            color: #4a148c;
+        }
+
+        .narrative-importance {
+            background: #e8f5e8;
+            padding: 12px 15px;
+            border-radius: 4px;
+            color: #1b5e20;
+        }
+
+        .mention-counter {
+            background: #ff6b6b;
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8em;
+            margin-left: 10px;
+        }
+
+        .mention-navigation {
+            display: flex;
+            gap: 10px;
+            margin: 15px 0;
+            align-items: center;
+        }
+
+        .nav-button {
+            background: #2d6da3;
+            color: white;
+            border: none;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.9em;
+        }
+
+        .nav-button:hover {
+            background: #1f4e79;
+        }
+
+        .nav-button:disabled {
+            background: #ccc;
+            cursor: not-allowed;
+        }
+
+        .mention-indicator {
+            font-size: 0.9em;
+            color: #666;
+        }
+
+        .legend {
+            background: white;
+            margin: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .legend h3 {
+            margin-top: 0;
+            color: #1f4e79;
+            font-size: 1em;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            margin: 8px 0;
+            font-size: 0.85em;
+        }
+
+        .legend-color {
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            margin-right: 8px;
+            border: 2px solid #333;
+        }
+
+        .stats-mini {
+            background: white;
+            margin: 15px;
+            padding: 15px;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .stats-mini h3 {
+            margin-top: 0;
+            color: #1f4e79;
+            font-size: 1em;
+        }
+
+        .stat-item {
+            margin: 8px 0;
+            font-size: 0.9em;
+        }
+
+        .stat-number {
+            font-weight: bold;
+            color: #2d6da3;
+        }
+
+        @media (max-width: 1024px) {
+            .side-panel {
+                width: 350px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                flex-direction: column;
+            }
+            .side-panel {
+                width: 100%;
+                height: 40vh;
+                border-left: none;
+                border-top: 1px solid #ddd;
+            }
+            #map {
+                height: 60vh;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <h1>Shanghai Baby</h1>
+        <p>Interactive Literary Map of Wei Hui's Novel</p>
+    </div>
+
+    <div class="main-container">
+        <div id="map"></div>
+
+        <div class="side-panel">
+            <div class="panel-header">
+                Location Details
+            </div>
+
+            <div class="panel-content">
+                <div class="welcome-message">
+                    <h3>🗺️ Click on any location marker to explore the story</h3>
+                    <p>Discover the rich narrative context behind each place mentioned in Wei Hui's "Shanghai Baby"</p>
+                </div>
+
+                <div class="location-details" id="locationDetails">
+                    <div class="location-title" id="locationTitle"></div>
+
+                    <div class="mention-navigation" id="mentionNav" style="display: none;">
+                        <button class="nav-button" id="prevMention">← Previous</button>
+                        <span class="mention-indicator" id="mentionIndicator"></span>
+                        <button class="nav-button" id="nextMention">Next →</button>
+                    </div>
+
+                    <div class="detail-section">
+                        <div class="detail-label">Story Context</div>
+                        <div class="detail-content story-context" id="storyContext"></div>
+                    </div>
+
+                    <div class="detail-section">
+                        <div class="detail-label">Characters Present</div>
+                        <div class="detail-content characters-list" id="charactersPresent"></div>
+                    </div>
+
+                    <div class="detail-section">
+                        <div class="detail-label">Extended Quote</div>
+                        <div class="detail-content quote-content" id="extendedQuote"></div>
+                    </div>
+
+                    <div class="detail-section">
+                        <div class="detail-label">Emotional Significance</div>
+                        <div class="detail-content emotional-significance" id="emotionalSignificance"></div>
+                    </div>
+
+                    <div class="detail-section">
+                        <div class="detail-label">Narrative Importance</div>
+                        <div class="detail-content narrative-importance" id="narrativeImportance"></div>
+                    </div>
+                </div>
+
+                <div class="stats-mini">
+                    <h3>Novel Statistics</h3>
+                    <div class="stat-item">Total Mentions: <span class="stat-number">85</span></div>
+                    <div class="stat-item">Unique Locations: <span class="stat-number">43</span></div>
+                    <div class="stat-item">Publication: <span class="stat-number">1999</span></div>
+                </div>
+
+                <div class="legend">
+                    <h3>Location Types</h3>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #e74c3c;"></div>
+                        <span>Landmarks & Historic Buildings</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #3498db;"></div>
+                        <span>Streets & Roads</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #f39c12;"></div>
+                        <span>Restaurants & Cafés</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #9b59b6;"></div>
+                        <span>Universities & Schools</span>
+                    </div>
+                    <div class="legend-item">
+                        <div class="legend-color" style="background-color: #27ae60;"></div>
+                        <span>Parks & Gardens</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script>
+        // Initialize map centered on Shanghai
+        const map = L.map('map').setView([31.230, 121.473], 12);
+
+        // Add OpenStreetMap tiles
+        L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+            maxZoom: 18,
+            attribution: '© OpenStreetMap contributors'
+        }).addTo(map);
+
+        // Define colors for different location types
+        const typeColors = {
+            'major_street': '#3498db',
+            'historic_district': '#8b4513',
+            'historic_building': '#8b4513',
+            'landmark': '#e74c3c',
+            'district': '#2c3e50',
+            'university': '#9b59b6',
+            'restaurant_bar': '#f39c12',
+            'restaurant': '#f39c12',
+            'street': '#3498db',
+            'bridge': '#34495e',
+            'river': '#1abc9c',
+            'business_district': '#2c3e50',
+            'cafe': '#f39c12',
+            'exhibition_center': '#e67e22',
+            'shopping': '#ff6b6b',
+            'park': '#27ae60',
+            'hotel': '#ff9ff3',
+            'museum': '#d63031',
+            'bookstore': '#6c5ce7',
+            'art_gallery': '#a29bfe',
+            'photography': '#fd79a8',
+            'hospital': '#00b894',
+            'school': '#9b59b6',
+            'train_station': '#636e72',
+            'subway_station': '#636e72'
+        };
+
+        // Detailed location data with multiple mentions
+        const locationData = {
+            "Huaihai Road": {
+                type: "major_street",
+                lat: 31.210166,
+                lng: 121.442849,
+                mentions: [
+                    {
+                        story_context: "Early romantic evening stroll with Tian Tian",
+                        characters: "Narrator (Coco), Tian Tian",
+                        quote: "Pressing close together, Tian Tian and I strolled along Huaihai Road. The lights, tree shadows and gothic roof of the Paris Printemps department store, and the people in autumn garb meandering among them, all drifted peacefully among the night colours. An atmosphere unique to Shanghai, light-hearted but refined, hung over the city. I am forever absorbing that atmosphere, as if it were a magic potion of jade or rubies that would rid me of the contempt the young have for convention and help me get deep into the guts of the city, like an insect boring into an apple.",
+                        emotional_significance: "Romantic intimacy and seduction by Shanghai's atmosphere",
+                        narrative_importance: "Establishes narrator's relationship with both Tian Tian and the city itself"
+                    },
+                    {
+                        story_context: "Madonna invites them to a 1930s nostalgia party",
+                        characters: "Narrator, Tian Tian, Madonna",
+                        quote: "Madonna invited us to a retro theme party called Return to Avenue Joffre on the top floor of the high-rise at the corner of Huaihai and Yandang Roads. Avenue Joffre in the 1930s, Huaihai Road today, has long symbolised Shanghai's old dreams. In today's fin-de-siècle, post-colonial mindset, this boulevard – and the bygone era of the revealing traditional dress, the qipao, calendar-girl posters, rickshaws and jazz bands – is fashionable again, like a bow knotted over Shanghai's nostalgic heart.",
+                        emotional_significance: "Historical nostalgia and cultural identity",
+                        narrative_importance: "Reveals Shanghai's colonial past and current nostalgia culture"
+                    },
+                    {
+                        story_context: "After seeing Tian Tian off at train station, seeking comfort through shopping",
+                        characters: "Narrator alone",
+                        quote: "Outside, the rain had stopped. I took the bus, and when it got to the Maison Mode department store, I jumped off. This section of Huaihai Road has a foreign air that has been adapted to popular Chinese tastes, and clusters of the fashionable young hang out there. Huating Road is where young people go to catch up on the latest trends... Whenever I'm feeling down, like other girls I go to Huating Road, stroll from one end to the other, and buy up a storm.",
+                        emotional_significance: "Seeking emotional comfort through consumer therapy",
+                        narrative_importance: "Shows Huaihai Road as place of emotional refuge and modern consumer culture"
+                    }
+                ]
+            },
+            "The Bund": {
+                type: "historic_district",
+                lat: 31.2317,
+                lng: 121.4797,
+                mentions: [
+                    {
+                        story_context: "Romantic nighttime ritual with Tian Tian, secret access to Peace Hotel roof",
+                        characters: "Narrator, Tian Tian",
+                        quote: "As usual, we strolled slowly over to the Bund. At night, it becomes a place of heavenly quiet. We went up to the top floor of the Peace Hotel, where we'd discovered a secret passageway to the roof – through a narrow window in the women's toilet and up the fire escape. We climbed up there often and were never caught. Standing on the roof, we looked at the silhouettes of the buildings lit up by the street lights on both sides of the Huangpu River, especially the Oriental Pearl TV Tower, Asia's tallest.",
+                        emotional_significance: "Romantic intimacy and secret urban exploration",
+                        narrative_importance: "Establishes their special relationship with hidden Shanghai spaces"
+                    },
+                    {
+                        story_context: "First dinner date with Mark at expensive expatriate restaurant",
+                        characters: "Narrator, Mark",
+                        quote: "M on the Bund, known for its pricey but not very tasty cuisine, is a restaurant run by a pair of Australian sisters. Business isn't bad, and laowai, who work in the newly developed Pudong district to the east, meet up and cross the harbour to dine there. With its two-metre-high lighting fixtures and ornate balustrade, the décor is grand but soulless, although perhaps it appeals to the severe aesthetic of Mark and his race.",
+                        emotional_significance: "Critical assessment of Western commercial culture",
+                        narrative_importance: "Introduction to Mark and expatriate dining scene"
+                    }
+                ]
+            },
+            "Fudan University": {
+                type: "university",
+                lat: 31.2927,
+                lng: 121.4928,
+                mentions: [
+                    {
+                        story_context: "Narrator reflecting on her literary ambitions after hearing Tian Tian's tragic story",
+                        characters: "Narrator, Tian Tian",
+                        quote: "He watched me in silence. His strange story grabbed me immediately, because I'm drawn to tragedy and intrigue. When I was studying Chinese at Fudan University in Shanghai, I'd wanted to become a writer of really exciting thrillers: 'evil omen', 'conspiracy', 'dagger', 'lust', 'poison', 'madness' and 'moonlight' were all words that sprang readily to mind.",
+                        emotional_significance: "Literary ambition inspired by tragedy",
+                        narrative_importance: "Links university education to storytelling ambitions"
+                    },
+                    {
+                        story_context: "Reminiscing about intellectual boyfriend and campus romance",
+                        characters: "Narrator, past boyfriend",
+                        quote: "I don't quite remember why I fell for him. Perhaps it was his erudition or his ability to recite famous Shakespearean works in Oxford English. Or when he sat with me behind Mao's statue on the lawn, right in the middle of Fudan U., going on for three days without stopping about the instant of Jesus Christ's birth in a stable and how it signified truth.",
+                        emotional_significance: "Intellectual romance and philosophical discussions",
+                        narrative_importance: "Campus as site of romantic and intellectual development"
+                    }
+                ]
+            },
+            "Green Stalk Café": {
+                type: "cafe",
+                lat: 31.220,
+                lng: 121.470,
+                mentions: [
+                    {
+                        story_context: "Narrator introduces her current job and first meeting with Tian Tian",
+                        characters: "Narrator, Tian Tian (as customer)",
+                        quote: "Anyway, I'm just twenty-five, and a year ago I published a collection of short stories which didn't make any money but got me attention (male readers sent me letters enclosing erotic photos). Three months ago I left my job as a magazine journalist and now I'm a barelegged, mini-skirted waitress at a joint called the Green Stalk Café. There was a tall, handsome boy, a regular at the Green Stalk, who would stay for hours drinking coffee and reading his book.",
+                        emotional_significance: "Career transition and romantic attraction",
+                        narrative_importance: "Origin point of central love story"
+                    },
+                    {
+                        story_context: "Quiet afternoon shift, establishing café's nostalgic atmosphere",
+                        characters: "Narrator alone",
+                        quote: "It was three-thirty in the afternoon and the Green Stalk Café was empty. A sunbeam filtered in through the leaves of the parasol tree, and particles of dust floated in it. An odd pall hung over the magazines and the jazz music from the stereo, as if they were survivals from the 1930s. I stood behind the bar with nothing to do.",
+                        emotional_significance: "Boredom and nostalgic atmosphere",
+                        narrative_importance: "Creates melancholy 1930s ambiance"
+                    }
+                ]
+            },
+            "Peace Hotel": {
+                type: "historic_building",
+                lat: 31.2355,
+                lng: 121.4861,
+                mentions: [
+                    {
+                        story_context: "Romantic nighttime ritual with secret roof access",
+                        characters: "Narrator, Tian Tian",
+                        quote: "As usual, we strolled slowly over to the Bund. At night, it becomes a place of heavenly quiet. We went up to the top floor of the Peace Hotel, where we'd discovered a secret passageway to the roof – through a narrow window in the women's toilet and up the fire escape. We climbed up there often and were never caught.",
+                        emotional_significance: "Secret urban exploration and romantic intimacy",
+                        narrative_importance: "Establishes their special relationship with hidden city spaces"
+                    },
+                    {
+                        story_context: "Dramatic family reunion in grand hotel lobby",
+                        characters: "Narrator, Tian Tian, Connie, Juan",
+                        quote: "At seven thirty in the evening, Tian Tian and I arrived at the Peace Hotel on the Bund. There under the bright lobby lights we saw Connie and her husband waiting anxiously. Connie was wearing her best, dressed in a gold-brocaded red qipao, very high heels, painstakingly and heavily applied make-up, with a glamorous and poised air, in the style of Hollywood starlet Lisa Lu forty years ago.",
+                        emotional_significance: "High drama and family emotion in prestigious setting",
+                        narrative_importance: "Grand hotel as stage for emotional family reunion"
+                    }
+                ]
+            },
+            "Oriental Pearl TV Tower": {
+                type: "landmark",
+                lat: 31.239752,
+                lng: 121.499588,
+                mentions: [
+                    {
+                        story_context: "Viewing Shanghai skyline from Peace Hotel roof with Tian Tian",
+                        characters: "Narrator, Tian Tian",
+                        quote: "Standing on the roof, we looked at the silhouettes of the buildings lit up by the street lights on both sides of the Huangpu River, especially the Oriental Pearl TV Tower, Asia's tallest. Its long, long steel column pierces the sky, proof of the city's phallus worship. The ferries, the waves, the night-dark grass, the dazzling neon lights and incredible structures – all these signs of material prosperity are aphrodisiacs the city uses to intoxicate itself.",
+                        emotional_significance: "Sexual symbolism and critique of materialism",
+                        narrative_importance: "Tower as symbol of Shanghai's development and symbolic meaning"
+                    }
+                ]
+            },
+            "Cotton Club": {
+                type: "restaurant_bar",
+                lat: 31.212,
+                lng: 121.445,
+                mentions: [
+                    {
+                        story_context: "First meeting with Madonna at upscale international venue",
+                        characters: "Narrator, Tian Tian, Madonna",
+                        quote: "The Cotton Club is at the corner of Huaihai and Fuxing Roads, the equivalent of New York's Fifth Avenue or the Champs Elysées in Paris. From a distance, the two-storey French building has an air of distinction. Those who come here are either laowai – foreigners – with a lewd look in their eyes, or slim, foxy Asian belles. Its shimmering blue sign looks just the way Henry Miller described a syphilitic sore.",
+                        emotional_significance: "International sophistication with literary cynicism",
+                        narrative_importance: "Upscale venue with literary associations and mixed international clientele"
+                    }
+                ]
+            }
+        };
+
+        let currentLocation = null;
+        let currentMentionIndex = 0;
+        let markers = {};
+
+        // Create markers for each location
+        Object.entries(locationData).forEach(([locationName, data]) => {
+            const color = typeColors[data.type] || '#666666';
+            const markerSize = Math.max(10, Math.min(25, data.mentions.length * 3));
+
+            const marker = L.circleMarker([data.lat, data.lng], {
+                radius: markerSize,
+                fillColor: color,
+                color: '#ffffff',
+                weight: 3,
+                opacity: 1,
+                fillOpacity: 0.8
+            }).addTo(map);
+
+            // Store marker reference
+            markers[locationName] = marker;
+
+            // Add click event
+            marker.on('click', () => {
+                showLocationDetails(locationName, data);
+            });
+
+            // Add hover tooltip
+            marker.bindTooltip(`${locationName} (${data.mentions.length} mentions)`, {
+                permanent: false,
+                direction: 'top'
+            });
+        });
+
+        function showLocationDetails(locationName, data) {
+            currentLocation = locationName;
+            currentMentionIndex = 0;
+
+            // Show location details panel
+            document.querySelector('.welcome-message').style.display = 'none';
+            document.getElementById('locationDetails').style.display = 'block';
+
+            // Update location title
+            document.getElementById('locationTitle').innerHTML =
+                `${locationName} <span class="mention-counter">${data.mentions.length} mentions</span>`;
+
+            // Show mention navigation if multiple mentions
+            if (data.mentions.length > 1) {
+                document.getElementById('mentionNav').style.display = 'flex';
+                updateMentionNavigation();
+            } else {
+                document.getElementById('mentionNav').style.display = 'none';
+            }
+
+            // Display first mention
+            displayMention(data.mentions[0]);
+
+            // Highlight selected marker
+            highlightMarker(locationName);
+        }
+
+        function displayMention(mention) {
+            document.getElementById('storyContext').textContent = mention.story_context;
+            document.getElementById('charactersPresent').textContent = mention.characters;
+            document.getElementById('extendedQuote').textContent = mention.quote;
+            document.getElementById('emotionalSignificance').textContent = mention.emotional_significance;
+            document.getElementById('narrativeImportance').textContent = mention.narrative_importance;
+        }
+
+        function updateMentionNavigation() {
+            const data = locationData[currentLocation];
+            document.getElementById('mentionIndicator').textContent =
+                `${currentMentionIndex + 1} of ${data.mentions.length}`;
+
+            document.getElementById('prevMention').disabled = currentMentionIndex === 0;
+            document.getElementById('nextMention').disabled = currentMentionIndex === data.mentions.length - 1;
+        }
+
+        function highlightMarker(locationName) {
+            // Reset all markers
+            Object.entries(markers).forEach(([name, marker]) => {
+                const data = locationData[name];
+                const color = typeColors[data.type] || '#666666';
+                marker.setStyle({
+                    fillColor: color,
+                    weight: 3,
+                    radius: Math.max(10, Math.min(25, data.mentions.length * 3))
+                });
+            });
+
+            // Highlight selected marker
+            const selectedMarker = markers[locationName];
+            selectedMarker.setStyle({
+                fillColor: '#ff1744',
+                weight: 5,
+                radius: Math.max(15, Math.min(30, locationData[locationName].mentions.length * 3 + 5))
+            });
+        }
+
+        // Navigation event listeners
+        document.getElementById('prevMention').addEventListener('click', () => {
+            if (currentMentionIndex > 0) {
+                currentMentionIndex--;
+                displayMention(locationData[currentLocation].mentions[currentMentionIndex]);
+                updateMentionNavigation();
+            }
+        });
+
+        document.getElementById('nextMention').addEventListener('click', () => {
+            const mentions = locationData[currentLocation].mentions;
+            if (currentMentionIndex < mentions.length - 1) {
+                currentMentionIndex++;
+                displayMention(mentions[currentMentionIndex]);
+                updateMentionNavigation();
+            }
+        });
+
+        // Add scale control
+        L.control.scale().addTo(map);
+
+        // Add custom control for book information
+        const bookInfo = L.control({position: 'topleft'});
+        bookInfo.onAdd = function(map) {
+            const div = L.DomUtil.create('div', 'book-info');
+            div.style.backgroundColor = 'rgba(255, 255, 255, 0.95)';
+            div.style.padding = '12px 15px';
+            div.style.borderRadius = '8px';
+            div.style.boxShadow = '0 2px 8px rgba(0,0,0,0.2)';
+            div.style.fontFamily = 'Segoe UI, sans-serif';
+            div.innerHTML = '<h4 style="margin: 0 0 5px 0; color: #1f4e79;">Shanghai Baby</h4><p style="margin: 0; font-size: 0.9em; color: #666;">by Wei Hui (1999)</p>';
+            return div;
+        };
+        bookInfo.addTo(map);
+    </script>
+</body>
+</html>

@@ -1,0 +1,295 @@
+{
+  "title": "Shanghai Baby Location Extraction",
+  "author": "Wei Hui",
+  "extraction_date": "2025-09-16",
+  "total_locations": 85,
+  "categories": {
+    "major_streets": [
+      {
+        "name": "Huaihai Road",
+        "mentions": 6,
+        "significance": "Major commercial street, equivalent to Fifth Avenue or Champs Elysées",
+        "key_references": [
+          "Cotton Club at corner of Huaihai and Fuxing Roads",
+          "Avenue Joffre in the 1930s, Huaihai Road today, has long symbolised Shanghai's old dreams"
+        ]
+      },
+      {
+        "name": "Fuxing Road",
+        "mentions": 3,
+        "key_references": ["Cotton Club corner", "Lawrence Art Gallery in Fuxing Park"]
+      },
+      {
+        "name": "Nanjing Road",
+        "mentions": 2,
+        "key_references": ["Shanghai Photo Studio", "Adidas stores"]
+      },
+      {
+        "name": "Hengshan Road",
+        "mentions": 4,
+        "key_references": ["Saigon Restaurant", "Le Garcon Chinois restaurant", "parasol trees"]
+      },
+      {
+        "name": "Huashan Road",
+        "mentions": 2,
+        "key_references": ["German investment consultancy", "Huashan Hospital"]
+      },
+      {
+        "name": "Xinle Road",
+        "mentions": 2
+      },
+      {
+        "name": "Shaoxing Road",
+        "mentions": 2,
+        "significance": "small street with strong literary ambience"
+      },
+      {
+        "name": "Yan'an Road",
+        "mentions": 1
+      },
+      {
+        "name": "Changshu Road",
+        "mentions": 1,
+        "key_references": ["subway escalator"]
+      },
+      {
+        "name": "Handan Road",
+        "mentions": 1,
+        "key_references": ["parasol trees"]
+      },
+      {
+        "name": "Huating Road",
+        "mentions": 3,
+        "significance": "where young people go to catch up on latest trends"
+      },
+      {
+        "name": "Zhongshan East Road",
+        "mentions": 1,
+        "key_references": ["crowds near the Bund"]
+      },
+      {
+        "name": "Yandang Road",
+        "mentions": 1
+      },
+      {
+        "name": "Yongfu Road",
+        "mentions": 1
+      }
+    ],
+    "districts_areas": [
+      {
+        "name": "The Bund",
+        "mentions": 6,
+        "significance": "Historic waterfront area with imposing colonial buildings",
+        "key_references": [
+          "Peace Hotel location",
+          "M on the Bund restaurant",
+          "luxury liner Oriana docked",
+          "imposing, swaggering structures"
+        ]
+      },
+      {
+        "name": "Pudong",
+        "mentions": 6,
+        "significance": "Newly developed district to the east",
+        "key_references": [
+          "American School campus",
+          "Yaohan department store",
+          "Pudong Central Park",
+          "Lujiazui financial district"
+        ]
+      },
+      {
+        "name": "French Concession",
+        "mentions": 1,
+        "significance": "Former foreign concession area"
+      },
+      {
+        "name": "Lujiazui",
+        "mentions": 1,
+        "significance": "Financial district high-rises"
+      }
+    ],
+    "landmarks_buildings": [
+      {
+        "name": "Peace Hotel",
+        "mentions": 4,
+        "location": "The Bund",
+        "significance": "Historic hotel, top floor views"
+      },
+      {
+        "name": "Oriental Pearl TV Tower",
+        "mentions": 1,
+        "significance": "Asia's tallest (at time of novel)"
+      },
+      {
+        "name": "Cotton Club",
+        "mentions": 2,
+        "location": "Corner of Huaihai and Fuxing Roads",
+        "significance": "Two-storey French building with shimmering blue sign"
+      },
+      {
+        "name": "Paris Printemps Department Store",
+        "mentions": 2,
+        "location": "Huaihai Road area",
+        "significance": "Gothic roof, upscale shopping"
+      },
+      {
+        "name": "Shanghai Exhibition Centre",
+        "mentions": 2,
+        "key_references": ["avant-garde German art", "Hong Kong Commodity Fair"]
+      },
+      {
+        "name": "Liu Haisu Art Museum",
+        "mentions": 1
+      }
+    ],
+    "universities": [
+      {
+        "name": "Fudan University",
+        "mentions": 11,
+        "significance": "Prestigious university where protagonist studied Chinese literature",
+        "key_references": [
+          "Yanyuan Garden",
+          "Xianghui Auditorium",
+          "Mao statue on lawn",
+          "air of freedom, wit, youthful frivolity and aristocratic decadence"
+        ]
+      },
+      {
+        "name": "East China Normal University",
+        "mentions": 1
+      }
+    ],
+    "restaurants_cafes": [
+      {
+        "name": "Green Stalk Café",
+        "mentions": 9,
+        "significance": "Where protagonist works as waitress, central meeting place"
+      },
+      {
+        "name": "Saigon Restaurant",
+        "mentions": 1,
+        "location": "Hengshan Road"
+      },
+      {
+        "name": "Le Garcon Chinois",
+        "mentions": 1,
+        "location": "Hengshan Road",
+        "owner": "Takashi"
+      },
+      {
+        "name": "M on the Bund",
+        "mentions": 1,
+        "location": "The Bund",
+        "significance": "Pricey but not very tasty cuisine"
+      },
+      {
+        "name": "Park 97",
+        "mentions": 2
+      },
+      {
+        "name": "Old China Hand Reading Room",
+        "mentions": 1,
+        "location": "Shaoxing Road"
+      },
+      {
+        "name": "Paulaner's Brauhaus",
+        "mentions": 1
+      }
+    ],
+    "parks_gardens": [
+      {
+        "name": "Fuxing Park",
+        "mentions": 1,
+        "key_references": ["Lawrence Art Gallery"]
+      },
+      {
+        "name": "Changfeng Park",
+        "mentions": 1,
+        "key_references": ["scent of violets and orchids"]
+      },
+      {
+        "name": "Pudong Central Park",
+        "mentions": 1
+      },
+      {
+        "name": "Dingxiang Lilac Gardens",
+        "mentions": 1
+      },
+      {
+        "name": "Ruixin Gardens",
+        "mentions": 1
+      }
+    ],
+    "transportation": [
+      {
+        "name": "Yangpu Bridge",
+        "mentions": 1
+      },
+      {
+        "name": "Huangpu River",
+        "mentions": 3,
+        "significance": "Main river running through Shanghai"
+      },
+      {
+        "name": "Shanghai Station",
+        "mentions": 1
+      },
+      {
+        "name": "Subway System",
+        "mentions": 7,
+        "key_references": ["Changshu Road escalator", "Parksons station entrance"]
+      }
+    ],
+    "hotels_venues": [
+      {
+        "name": "Xingguo Guest House",
+        "mentions": 2,
+        "key_references": ["picnic on lawn"]
+      }
+    ],
+    "shopping": [
+      {
+        "name": "Maison Mode Department Store",
+        "mentions": 2,
+        "location": "Huaihai Road"
+      },
+      {
+        "name": "Yaohan Department Store",
+        "mentions": 1,
+        "location": "Pudong"
+      },
+      {
+        "name": "Parksons Department Store",
+        "mentions": 1
+      },
+      {
+        "name": "Ji Feng Bookstore",
+        "mentions": 1
+      }
+    ]
+  },
+  "geographic_clusters": [
+    {
+      "area": "Huaihai Road Commercial District",
+      "locations": ["Huaihai Road", "Cotton Club", "Paris Printemps", "Maison Mode", "Fuxing Road"]
+    },
+    {
+      "area": "The Bund Historic Waterfront",
+      "locations": ["The Bund", "Peace Hotel", "M on the Bund", "Huangpu River", "Zhongshan East Road"]
+    },
+    {
+      "area": "Pudong New Development",
+      "locations": ["Pudong", "Oriental Pearl TV Tower", "Lujiazui", "American School", "Pudong Central Park"]
+    },
+    {
+      "area": "Hengshan Road Dining District",
+      "locations": ["Hengshan Road", "Saigon Restaurant", "Le Garcon Chinois"]
+    },
+    {
+      "area": "Fudan University Campus",
+      "locations": ["Fudan University", "Yanyuan Garden", "Xianghui Auditorium", "Handan Road"]
+    }
+  ]
+}
